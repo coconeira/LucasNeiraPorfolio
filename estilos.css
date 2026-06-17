@@ -1,0 +1,367 @@
+:root {
+    --bg-main: #0a0c10;
+    --bg-surface: #12161f;
+    --cyan-glow: #00b4d8;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-soft: #1e293b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth; /* Hace que el salto de los botones sea fluido */
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+.banner {
+    position: relative;
+    height: 60vh; /* Altura del banner. Podés subirlo a 70vh o 80vh si querés que sea más alto */
+    
+    /* Configuración de la imagen de fondo */
+    background-image: url('imagenes/yo.jpeg'); /* Reemplazá por el nombre exacto de tu imagen */
+    background-position: center;                 /* Centra la imagen de forma inteligente */
+    background-size: cover;                      /* Escala la foto para que llene todo el ancho sin deformarse */
+    background-repeat: no-repeat;                /* Evita que la imagen se duplique */
+    
+    /* Alineación del texto en el centro */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Degradado sutil para asegurar el contraste de las letras blancas */
+    background: linear-gradient(to bottom, rgba(10, 12, 16, 0.45) 0%, rgba(10, 12, 16, 1) 100%);
+    z-index: 1;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2;
+}
+
+.banner-content h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.banner-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-top: 5px;
+    letter-spacing: 0.5px;
+}
+
+/* CONTENEDORES GENERALES */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.section {
+    margin-bottom: 50px;
+}
+
+.section h2 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--border-soft);
+    padding-bottom: 5px;
+}
+
+.about-section p {
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.languages {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    display: flex;
+    gap: 10px;
+}
+
+/* GRId DE TECH STACK */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+}
+
+.skill-item {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    padding: 12px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+}
+
+.full-width { grid-column: span 1; }
+.text-cyan { color: var(--cyan-glow); }
+
+/* TRABAJO ACTUAL */
+.current-work-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+}
+
+.work-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.work-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    background-color: rgba(0, 180, 216, 0.15);
+    color: var(--cyan-glow);
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.work-card h3 { font-size: 1.2rem; margin-bottom: 5px; }
+.work-card p { color: var(--text-secondary); font-size: 0.9rem; }
+
+.divider {
+    height: 1px;
+    background-color: var(--border-soft);
+    margin: 50px 0;
+}
+
+/* 5. DISEÑO DE PANEL REQUERIDO: SHOWREEL (50%) + PANEL MENÚ (50%) */
+.showreel-panel {
+    display: flex;
+    flex-wrap: wrap; /* Permite que se acomode en móviles */
+    gap: 30px;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+.panel-left {
+    flex: 1 1 450px; /* Ocupa el 50% aproximado */
+}
+
+.panel-right {
+    flex: 1 1 450px; /* Ocupa el 50% aproximado */
+}
+
+.panel-title {
+    font-size: 2rem;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.panel-desc {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+/* Botones de navegación interna */
+.project-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-primary);
+    text-decoration: none;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    padding: 14px 20px;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.menu-btn i { color: var(--cyan-glow); }
+
+.menu-btn:hover {
+    border-color: var(--cyan-glow);
+    background-color: rgba(0, 180, 216, 0.05);
+    transform: translateX(5px); /* Desplazamiento sutil hacia la derecha */
+}
+
+/* CONTENEDOR DE VIDEOS (16:9 RESPONSIVO) */
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+    background-color: #000;
+}
+
+/* Esto obliga a que tanto los videos locales como los iframes se adapten al contenedor */
+.video-wrapper iframe,
+.video-wrapper video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 👈 CLAVE: Hace que el video llene el contenedor sin estirarse ni deformarse */
+    background-color: #000; /* Fondo negro por si el formato del video no es exactamente 16:9 */
+}
+
+/* 6. APARTADOS DE VIDEOS */
+.project-section {
+    padding-top: 40px; /* Margen para que no quede pegado al scrollear */
+    margin-bottom: 40px;
+}
+
+.category-title {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    border-left: 3px solid var(--cyan-glow);
+    padding-left: 10px;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 20px;
+}
+
+.video-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.card-info { padding: 15px; }
+.card-info h4 { margin-bottom: 5px; font-size: 1rem; }
+.card-info p { color: var(--text-secondary); font-size: 0.85rem; }
+
+/* 7. CONTACTO */
+.contact-section { text-align: center; }
+.contact-title { color: var(--cyan-glow); margin-bottom: 20px; font-size: 1.8rem; }
+.contact-box { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+.contact-item {
+    display: flex; align-items: center; gap: 12px; color: var(--text-primary); text-decoration: none;
+    background-color: var(--bg-surface); border: 1px solid var(--border-soft); padding: 12px 20px;
+    border-radius: 6px; width: 100%; max-width: 450px; transition: all 0.2s;
+}
+
+.contact-item i { color: var(--cyan-glow); }
+.contact-item:hover { border-color: var(--cyan-glow); background: rgba(0,180,216,0.05); }
+
+footer { text-align: center; padding: 40px; color: var(--text-secondary); font-size: 0.8rem; margin-top: 40px; }
+
+/* --- ESTILOS EXCLUSIVOS PARA LAS SUBPÁGINAS --- */
+.subpage-header {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 20px 0;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.subpage-header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.btn-back:hover {
+    color: var(--cyan-glow);
+}
+
+.subpage-main {
+    padding-top: 40px;
+    padding-bottom: 60px;
+}
+
+.subpage-desc {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    max-width: 700px;
+}
+
+/* --- APARTADO: MI EQUIPO --- */
+.gear-desc {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+.gear-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 15px;
+}
+
+.gear-item {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    padding: 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+/* Íconos grandes del equipamiento */
+.gear-item i {
+    font-size: 1.5rem;
+    margin-top: 3px;
+}
+
+.gear-item h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.gear-item p {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    line-height: 1.4;
+}
